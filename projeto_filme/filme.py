@@ -12,7 +12,6 @@ class Filme:
         self._favorito = False
         self._visualizacoes = 0
 
-    # ---------- Validação ----------
     @staticmethod
     def _validar_string(valor, atributo):
         if not isinstance(valor, str) or not valor.strip():
@@ -29,7 +28,7 @@ class Filme:
 
     
 
-    # ---------- Propriedades de leitura ----------
+
     @property
     def titulo(self): 
         return self._titulo
@@ -58,14 +57,13 @@ class Filme:
     def visualizacoes(self): 
         return self._visualizacoes
 
-    # ---------- Representação textual ----------
 
     def __str__(self):
         horas = self.duracao // 60
         minutos = self.duracao % 60
-        return f"{self._titulo} - {self._diretor} ({self._genero}) - {horas:02d}:{minutos:02d} assistido {self.visualizacoes}"
+        return f"{self._titulo} - {self._diretor} ({self._genero}) - {horas:02d}:{minutos:02d} assistido {self.visualizacoes}x"
 
-        # ---------- Funcionalidade adicional ----------
+        
     def favoritar(self):
         if self._favorito:
             return False
@@ -81,8 +79,3 @@ class Filme:
     def assistir(self):
         self._visualizacoes += 1
         return self._visualizacoes
-
-    def _restaurar_estado(self, visualizacoes, favorito):
-        """Usado na importação do CSV para recuperar os dados adicionais."""
-        self._visualizacoes = max(0, int(visualizacoes))
-        self._favorito = bool(favorito)
