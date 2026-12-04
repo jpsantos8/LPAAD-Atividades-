@@ -119,14 +119,17 @@ class Catalogo:
         return [filme for filme in self.filmes if min_minutos <= filme.duracao <= max_minutos]
 
     def exportar_csv(self, caminho):
-        with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
-            escritor = csv.writer(arquivo)
-            cabecalho = ["titulo", "diretor", "genero", "duracao", "ano", "visualizacoes", "favorito"]
-            escritor.writerow(cabecalho)
-
+        with open(caminho, 'w', encoding='utf-8', newline='') as arquivo:
+            escrever = csv.writer(arquivo)
+            cabecalho = ['titulo', 'diretor', 'genero', 'duracao', 'ano', 'visualizacoes', 'favorito']
+            escrever.writerow(cabecalho)
             for filme in self.filmes:
-                favorito = 1 if filme in self.favoritos else 0
+                if filme in self.favoritos:
+                    favorito = 1
+                else:
+                    favorito = 0
                 visualizacoes = self.visualizacoes[filme]
+
                 dados = [
                     filme.titulo,
                     filme.diretor,
@@ -136,28 +139,23 @@ class Catalogo:
                     visualizacoes,
                     favorito
                 ]
-                escritor.writerow(dados)
-
-        print(f"Catálogo exportado para {caminho}")
+                escrever.writerow(dados)
 
     def importar_csv(self, caminho):
-        with open(caminho, "r", encoding="utf-8") as arquivo:
-            leitor = csv.DictReader(arquivo)
-            for linha in leitor:
-                titulo = linha["titulo"]
-                diretor = linha["diretor"]
-                genero = linha["genero"]
-                duracao = int(linha["duracao"])
-                ano = int(linha["ano"])
-                visualizacoes = int(linha["visualizacoes"])
-                favorito = int(linha["favorito"])
+        with open(caminho, 'r', encoding='utf-8') as arquivo:
+            ler = csv.DictReader(arquivo)
+            for linha in ler:
+                titulo = linha['titulo']
+                diretor = linha['diretor']
+                genero = linha['genero']
+                duracao = int(linha['duracao'])
+                ano = int(linha['ano'])
+                visualizacoes = int(linha['visualizacoes'])
+                favorito = int(linha['favorito'])
 
                 filme = Filme(titulo, diretor, genero, duracao, ano)
-                adicionou = self.adicionar_filme(filme)
-
-                if adicionou is not False:
+                adicionar = self.adicionar_filme(filme)
+                if adicionar is not False:
                     self.visualizacoes[filme] = visualizacoes
                     if favorito == 1:
                         self.favoritos.append(filme)
-
-        print("Importação concluída.")
